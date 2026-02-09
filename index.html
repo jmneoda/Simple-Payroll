@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payroll</title>
+
+<style>
+    body {
+        background: white;
+        margin: 0;
+        padding: 40px;
+    }
+
+    h1 {
+        text-align: center;
+        font-style: italic;
+    }
+
+    .form-container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 15px;
+    }
+
+    label {
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 5px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      display: block;  
+      margin: 25px auto;
+      width: 300px;
+      padding: 10px;
+      border: 1px solid #3b82f6;
+      background: blue;
+      color: white;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #3b82f6;
+      color: white;
+    }
+
+    .payslip {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .payslip h2 {
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: gray;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+    }
+
+    hr {
+      margin: 20px 0;
+    }
+
+    .net {
+      font-size: 18px;
+      font-weight: bold;
+      color: red;
+    }
+
+    .net span {
+      color: green;
+    }
+</style>
+</head>
+<body>
+    <h1>Payroll System</h1>
+
+    <div class="form-container">
+    <div class="inputs">
+      <div>
+        <label>Employee Name</label>
+        <input type="text" id="name">
+      </div>
+
+      <div>
+        <label>Hourly Rate</label>
+        <input type="number" id="rate">
+      </div>
+
+      <div>
+        <label>Hours Worked</label>
+        <input type="number" id="hours">
+      </div>
+    </div>
+
+    <button onclick="calculatePayroll()">Calculate Payroll</button>
+  </div>
+
+  <div id="output"></div>
+
+  <script>
+    function calculatePayroll() {
+      let name = document.getElementById("name").value;
+      let rate = Number(document.getElementById("rate").value);
+      let hours = Number(document.getElementById("hours").value);
+
+      let grossPay = rate * hours;
+      let annualPay = grossPay * 12;
+
+      let tax = 0;
+      let sss = "N/A";
+      let philHealth = "N/A";
+      let pagIbig = "N/A";
+      let netPay = grossPay;
+
+      if (annualPay >= 250000) {
+        tax = grossPay * 0.20;
+        sss = 750;
+        philHealth = 500;
+        pagIbig = 800;
+        netPay = grossPay - tax - sss - philHealth - pagIbig;
+      }
+
+      document.getElementById("output").innerHTML = `
+        <div class="payslip">
+          <h2>Pay Slip</h2>
+          <div class="subtitle">Employee Payroll Summary</div>
+
+          <div>
+            <strong>Employee Name</strong><br>
+            ${name}
+          </div>
+
+          <hr>
+
+          <div class="row"><span>Gross Pay</span><span>₱ ${grossPay.toFixed(2)}</span></div>
+          <div class="row"><span>Tax (20%)</span><span>${tax === 0 ? "N/A" : "₱ " + tax.toFixed(2)}</span></div>
+          <div class="row"><span>SSS</span><span>${sss === "N/A" ? "N/A" : "₱ " + sss}</span></div>
+          <div class="row"><span>PhilHealth</span><span>${philHealth === "N/A" ? "N/A" : "₱ " + philHealth}</span></div>
+          <div class="row"><span>Pag-IBIG</span><span>${pagIbig === "N/A" ? "N/A" : "₱ " + pagIbig}</span></div>
+
+          <hr>
+
+          <div class="row net">
+            <span>Net Pay</span>
+            <span>₱ ${netPay.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    }
+  </script>  
+</body>
+</html>
